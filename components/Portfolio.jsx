@@ -16,32 +16,63 @@ function Art({id}) {
   </svg>
 }
 
-function HeroArt(){
-  return <div className="hero-art" aria-hidden="true">
-    <div className="art-meta"><span>FIG. 01 / SIGNAL STUDY</span><span>12.97° N</span></div>
-    <svg viewBox="0 0 650 650" focusable="false">
-      <defs>
-        <linearGradient id="sun-ink" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#f4d4a8"/><stop offset=".56" stopColor="#ff9d78"/><stop offset="1" stopColor="#f56d61"/></linearGradient>
-        <linearGradient id="ridge-ink" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#654456"/><stop offset="1" stopColor="#241c32"/></linearGradient>
-        <pattern id="screen" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#fbdab8" opacity=".5"/></pattern>
-        <clipPath id="sun-mask"><circle cx="324" cy="302" r="161"/></clipPath>
-      </defs>
-      <g className="sky-lines" stroke="#f3b192" fill="none" opacity=".32">
-        <path d="M16 308 650 186M0 328l650-81M0 265l650-136M9 376l640-52M26 226 625 78M6 443l637-33M54 167 602 49"/><circle cx="324" cy="302" r="190" strokeDasharray="2 9"/><circle cx="324" cy="302" r="212" strokeDasharray="110 25 10 20"/><circle cx="324" cy="302" r="230" strokeDasharray="45 112" opacity=".46"/>
-      </g>
-      <g className="sun-disc"><circle cx="324" cy="302" r="161" fill="url(#sun-ink)"/><g clipPath="url(#sun-mask)"><path fill="url(#screen)" d="M140 304h361v169H140z"/><path stroke="#653c4f" opacity=".34" strokeWidth="2" d="M143 348h368m-368 12h368m-368 14h368m-368 17h368m-368 19h368m-368 19h368"/></g></g>
-      <g className="ridge-back"><path d="m0 405 45-17 36 7 39-33 18 15 50-48 16 14 33-23 31 25 33-15 52 45 26-12 33 18 41-40 13 8 49-43 45 54 16-5 74 37v173H0Z" fill="url(#ridge-ink)"/><path d="m120 362 18 15 50-48 16 14 33-23 31 25 33-15 52 45m100-36 13 8 49-43 45 54" stroke="#f7b19b" opacity=".67" fill="none"/><path d="m172 349 16-20 16 14 10-8-13 29-12-17-12 12Zm297-11 46-34 27 35-25-13-9 8-9-5-17 21Zm-183 1 15-9 27 23-22-9-10 7Z" fill="#edb29d" opacity=".65"/></g>
-      <g className="ridge-front"><path fill="#1a1829" d="m0 472 89-43 68 19 37-24 38 7 64-41 27 14 23-6 45 27 22-6 46 29 69-37 44 17 78-12v198H0Z"/><path fill="#121420" d="m0 535 48-15 54 2 70-28 68 12 55-16 22 7 38-21 41 23 66-19 51 14 69-18 68 26v148H0Z"/></g>
-      <g fill="none" stroke="#f5a286" strokeWidth="1.25" opacity=".77"><path d="M0 500h135l30-30h107l52-52h47l32-32h98l36-36h113"/><path d="M0 520h140l51-34h79l35-30h81l26-26h57l20-21h161" opacity=".4"/><circle cx="165" cy="470" r="4" fill="#f1ac8f"/><circle cx="403" cy="386" r="4" fill="#f1ac8f"/><circle cx="537" cy="350" r="4" fill="#f1ac8f"/></g>
-      <path className="trace" d="M0 500h135l30-30h107l52-52h47l32-32h98l36-36h113" fill="none" stroke="#fff0cb" strokeWidth="2"/>
-      <g fill="#f7c2a6"><path d="M490 113h32m-16-16v32M113 258h16m-8-8v16" stroke="#f7c2a6"/><circle cx="545" cy="233" r="2"/><circle cx="98" cy="193" r="2"/><circle cx="440" cy="94" r="2"/></g>
-    </svg>
-    <div className="frame-caption"><span>地平線</span><span>HORIZON / ENGINEERING PORTFOLIO</span></div>
-  </div>
+const modes = [
+  {code:'01', label:'Vision', title:'Track a hand, on-device.', system:'AURA-M / RASPBERRY PI 5', info:'I integrated MediaPipe tracking on the Pi and tuned models on existing data.', project:'aura'},
+  {code:'02', label:'Hardware', title:'Turn a signal into data.', system:'ESP32 / SENSOR INTERFACING', info:'At Eduphoenix, I logged temperature and voltage over Wi-Fi and BLE and troubleshot relay controls.', project:'pulse'},
+  {code:'03', label:'Data', title:'Make the readings useful.', system:'PYTHON / POWER BI', info:'I put industrial readings into a dashboard for tracking consumption and KPIs. The public demo uses synthetic data.', project:'energy'},
+]
+function HeroArt({mode,setMode,goToProject}){
+  const current=modes[mode]
+  return <aside className="hero-art rig" aria-label="Interactive engineering desk">
+    <div className="rig-hdr"><span><i/> ENGINEERING DESK</span><span>0{mode+1} / 03</span></div>
+    <div className="rig-stage" data-mode={mode} aria-hidden="true">
+      <svg viewBox="0 0 540 410" focusable="false">
+        <defs>
+          <pattern id="rig-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" fill="none" stroke="#555866" strokeOpacity=".26"/></pattern>
+          <linearGradient id="rig-metal" x2="0" y2="1"><stop stopColor="#41444e"/><stop offset=".52" stopColor="#252730"/><stop offset="1" stopColor="#101217"/></linearGradient>
+          <radialGradient id="rig-glow"><stop stopColor="#ef413a" stopOpacity=".45"/><stop offset="1" stopColor="#ef413a" stopOpacity="0"/></radialGradient>
+        </defs>
+        <path fill="url(#rig-grid)" d="M0 0h540v410H0z"/>
+        <circle cx="270" cy="205" r="172" fill="url(#rig-glow)"/>
+        <g fill="none" stroke="#90949d" opacity=".44"><path d="M42 87V57h30m396 0h30v30m0 236v30h-30m-396 0H42v-30M270 19v40m0 292v40M62 205h58m300 0h58"/><circle cx="270" cy="205" r="153" strokeDasharray="1 5"/></g>
+        <circle className="rig-orbit" cx="270" cy="205" r="136" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="70 22 6 15 11 25"/>
+        <g className="rig-armor" stroke="#777986" strokeWidth="1.2" fill="url(#rig-metal)">
+          <path d="M124 186 161 114l49-23-16 37-30 27-14 54-30 25zm292 0-37-72-49-23 16 37 30 27 14 54 30 25z"/>
+          <path d="m119 246 37-26 20 44 46 52-29 13-52-37zm302 0-37-26-20 44-46 52 29 13 52-37z"/>
+          <path d="M204 161 231 119h78l27 42 10 59-33 48-43 18-43-18-33-48z"/>
+          <path d="m222 154 48-24 48 24 14 39-19 43-43 17-43-17-19-43z" fill="#101116"/>
+        </g>
+        <g stroke="currentColor" fill="none" strokeWidth="2">
+          <path d="m159 146 39-39m183 39-39-39m-180 163 34 36m182-36-34 36M58 307h37l21-17h28m252 0h28l21 17h37"/>
+          <path d="m270 150 40 24v46l-40 24-40-24v-46Z" fill="#151518"/>
+          <g className="rig-symbol" key={mode}>
+            {mode===0?<><circle cx="270" cy="197" r="24"/><circle cx="270" cy="197" r="11" fill="currentColor"/><path d="M270 166v15m0 31v15m-31-30h15m32 0h15"/></>:mode===1?<><rect x="253" y="180" width="34" height="34" rx="4"/><path d="M263 191h14v13h-14zM247 187h6m-6 10h6m-6 10h6m34-20h6m-6 10h6m-6 10h6m-34-14v-6m10 6v-6m10 6v-6m-20 40v-6m10 6v-6m10 6v-6"/></>:<><path d="M247 218h46m-45 0v-39m8 25 10-9 9 4 12-19"/><path d="M257 218v-9m11 9v-15m11 15v-17m10 17v-24" strokeWidth="3"/></>}
+          </g>
+        </g>
+        <path className="rig-scan" d="M94 201h352" stroke="#ff7469" strokeWidth="1" opacity=".65"/>
+        <g fill="#b0b3bd" fontSize="9" fontFamily="monospace"><text x="48" y="75">FIG. 01</text><text x="437" y="75">BLR / IN</text><text x="48" y="342">SIGNAL IN</text><text x="429" y="342">OUTPUT</text></g>
+      </svg>
+    </div>
+    <div className="rig-console">
+      <div className="rig-modes" role="group" aria-label="Engineering focus">{modes.map((m,i)=><button type="button" key={m.code} aria-pressed={mode===i} onClick={()=>setMode(i)}><small>{m.code}</small> {m.label}</button>)}</div>
+      <div className="rig-readout" aria-live="polite"><p>{current.system}</p><strong>{current.title}</strong><span>{current.info}</span><a href={'#'+current.project} onClick={goToProject}>Open case study <b aria-hidden="true">↗</b></a></div>
+    </div>
+  </aside>
 }
 export default function Portfolio(){
   const [filter,setFilter]=useState('All')
   const [paused,setPaused]=useState(false)
+  const [mode,setMode]=useState(0)
+  const openProject=e=>{
+    if(filter==='All')return
+    e.preventDefault()
+    const id=e.currentTarget.hash.slice(1)
+    setFilter('All')
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const project=document.getElementById(id)
+      if(project){history.pushState(null,'','#'+id);project.scrollIntoView();project.focus({preventScroll:true})}
+    }))
+  }
   const selected=projects.filter(p=>filter==='All'||p.area===filter)
   useEffect(()=>{
     const html=document.documentElement
@@ -60,15 +91,20 @@ export default function Portfolio(){
     </div><div className="progress" aria-hidden="true"/></header>
     <main id="main">
       <section className="hero wrap" aria-labelledby="intro">
-        <HeroArt/>
+        <HeroArt mode={mode} setMode={setMode} goToProject={openProject}/>
         <div className="hero-copy">
           <p className="eyebrow"><i/> BENGALURU, INDIA <b>/</b> ENGINEERING PORTFOLIO</p>
-          <h1 id="intro">Naveen<br/><em>JP<span>.</span></em></h1>
-          <p className="hero-deck">I build at the intersection of <strong>AI, hardware and data.</strong></p>
-          <p className="hero-sub">From tracking a hand on a Raspberry Pi to reading sensor signals and designing the board that collects them.</p>
+          <h1 id="intro" className="rig-name"><span>NAVEEN</span> <em>JP<span>.</span></em></h1>
+          <p className="hero-deck">From raw signals<br/>to <strong>working systems.</strong></p>
+          <p className="hero-sub">Final-year EEE student in Bengaluru. I build with computer vision, sensors, and data, then test what actually works.</p>
           <div className="actions"><a className="primary" href="#work">Explore projects <span aria-hidden="true">↘</span></a><a className="line-link" href="/resume.pdf">Résumé <span aria-hidden="true">↗</span></a></div>
         </div>
         <div className="hero-bottom"><span>01 / INTRO</span><span>AI <b>✦</b> EMBEDDED SYSTEMS <b>✦</b> DATA</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </section>
+      <section className="wrap workflow" aria-label="How I work">
+        <article><span>01 / CAPTURE</span><h2>Get a clean signal.</h2><p>ESP32 sensor logging, Wi-Fi/BLE and relay troubleshooting from my IoT internship.</p></article>
+        <article><span>02 / INTERPRET</span><h2>Find what matters.</h2><p>Train and evaluate models, integrate vision on-device, or turn readings into useful KPIs.</p></article>
+        <article><span>03 / VERIFY</span><h2>Test the right thing.</h2><p>Separate a clean KiCad rule check from a physical test, and a working interface from a verified live call.</p></article>
       </section>
       <section id="work" className="wrap chapter" aria-labelledby="work-title">
         <p className="eyebrow"><i/> 02 / PROJECT INDEX</p>
@@ -78,7 +114,7 @@ export default function Portfolio(){
           <span className="count" aria-live="polite">{number(selected.length)} / {number(projects.length)} PROJECTS</span>
         </div>
         <div className="projects" key={filter}>
-          {selected.map(p=><article className={'project project-'+p.id} key={p.id} id={p.id}>
+          {selected.map(p=><article className={'project project-'+p.id} key={p.id} id={p.id} tabIndex={-1}>
             <div className="project-visual"><span className="figure-num">FIG. {number(projects.indexOf(p)+1)}</span><Art id={p.id}/><span className="figure-caption" aria-hidden="true">CONCEPT ILLUSTRATION</span></div>
             <div className="project-copy"><p className="project-kicker">{p.kind}</p><h3>{p.title}</h3><p className="project-sub">{p.subtitle}</p><p className="project-detail">{p.detail}</p><ul className="chips" aria-label="Tools">{p.stack.map(t=><li key={t}>{t}</li>)}</ul>
               {p.links.length>0&&<div className="card-links">{p.links.map(([label,href])=><a key={href} href={href}>{label} <span aria-hidden="true">↗</span></a>)}</div>}
